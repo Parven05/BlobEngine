@@ -32,13 +32,7 @@ Follow the [setup guide](docs/getting-started.md) for detailed instructions.
 | [Simulation objects](docs/simulation-objects.md) | Points, shapes and springs |
 | [Physics](docs/physics.md) | Motion, collisions and spring forces |
 | [Input and debug menu](docs/input-and-debug.md) | Mouse interaction and simulation settings |
-
-## Limitations
-
-- **Physics accuracy.** Gravity is scaled by mass, and damping only reduces positive velocity components. These choices can produce asymmetric motion. See [Physics](docs/physics.md).
-- **Stability.** Variable time steps, stiff springs and one-pass collision handling can produce instability or tunneling.
-- **Scalability.** Every pair of points is connected by a spring and checked for collision, so computation grows quadratically.
-- **Ownership.** Springs retain pointers into the point vector. Adding or removing points may invalidate those pointers. See [Simulation objects](docs/simulation-objects.md).
+| [Limitations](docs/limitations.md) | Known issues with code organization, ownership and simulation |
 
 ## AI declaration
 
