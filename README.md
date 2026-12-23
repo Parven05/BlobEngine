@@ -2,7 +2,7 @@
 
 [![AI-DECLARATION: assist](https://img.shields.io/badge/䷼%20AI--DECLARATION-assist-fef9c3?labelColor=fef9c3)](https://ai-declaration.md)
 
-Blob Engine is a 2D physics sandbox written in C++17 using SFML. It explores soft-body-style motion through points connected by springs, with interactive controls for experimenting with physics in real time.
+A 2D physics sandbox written in C++17 using SFML 3 and Dear ImGui. It explores soft-body motion through points connected by springs.
 
 ![Blob Engine preview](https://github.com/user-attachments/assets/49c0833f-3977-4410-8063-ea471bbf5d38)
 
@@ -12,13 +12,14 @@ Blob Engine is a 2D physics sandbox written in C++17 using SFML. It explores sof
 - Circle-to-circle and window boundary collisions
 - Mouse dragging and throwing
 - Live gravity, damping and point property controls
-- SFML rendering and a Dear ImGui debug interface
 
 ## Getting started
 
-1. Clone the repository and open `Blob.sln` in Visual Studio 2022.
-2. Select the `x64` platform and configure SFML 3.
-3. Build and run the `Blob` project.
+Requires Visual Studio 2022 with C++ support and SFML 3.
+
+1. Open [Blob.sln](Blob.sln) and select **Debug | x64**.
+2. Configure SFML include and library paths.
+3. Build and run with **F5**.
 
 Follow the [setup guide](docs/getting-started.md) for detailed instructions.
 
@@ -26,16 +27,16 @@ Follow the [setup guide](docs/getting-started.md) for detailed instructions.
 
 | Guide | Description |
 | --- | --- |
-| [Getting started](docs/getting-started.md) | Build, run and interact with the simulation. |
-| [Architecture](docs/architecture.md) | Project structure and the main application loop. |
-| [Simulation objects](docs/simulation-objects.md) | Points, shapes and springs. |
-| [Physics](docs/physics.md) | Motion, collisions, spring forces and damping. |
-| [Input and debug menu](docs/input-and-debug.md) | Mouse controls, live settings and configuration. |
+| [Getting started](docs/getting-started.md) | Setup, build and simulation controls |
+| [Architecture](docs/architecture.md) | Components, data flow and frame loop |
+| [Simulation objects](docs/simulation-objects.md) | Points, shapes and springs |
+| [Physics](docs/physics.md) | Motion, collisions and spring forces |
+| [Input and debug menu](docs/input-and-debug.md) | Mouse interaction and simulation settings |
+
+## AI declaration
+
+The project was developed without AI assistance. AI was used only for documentation. See the [AI declaration](AI-DECLARATION.md) for details.
 
 ## License
 
 Licensed under the [GNU General Public License v3.0](LICENSE).
-
-## AI declaration
-
-Blob Engine was developed without AI. AI assistance was used only for documentation. See the [AI declaration](AI-DECLARATION.md) for details.
