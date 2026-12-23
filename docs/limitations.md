@@ -6,10 +6,10 @@ Blob Engine is an experimental physics sandbox. Its current code structure and i
 
 ## Code structure and practices
 
-- **Application organization.** [main.cpp](../Blob/src/main.cpp) directly manages window setup, input, simulation, spring construction and rendering. These responsibilities are tightly coupled, making individual systems harder to reuse or test.
-- **Shared mutable state.** [Point](../Blob/include/core/gameobjects/point.h) stores mass, radius and restitution as static fields. The physics and input modules also use mutable namespace variables. This prevents independent configuration of points and simulation instances.
-- **Separation of responsibilities.** [Spring force calculations](../Blob/src/core/physics/physics.cpp) also append lines for rendering. Graphics and simulation updates depend on the same state.
-- **Object lifetime.** Springs and mouse selection store raw pointers to points owned by a vector. Modernizing ownership or using stable identifiers would make dynamic changes to the scene safer.
+- [main.cpp](../Blob/src/main.cpp) directly manages window setup, input, simulation, spring construction and rendering. These responsibilities are tightly coupled, making individual systems harder to reuse or test.
+- [Point](../Blob/include/core/gameobjects/point.h) stores mass, radius and restitution as static fields. The physics and input modules also use mutable namespace variables. This prevents independent configuration of points and simulation instances.
+- [Spring force calculations](../Blob/src/core/physics/physics.cpp) also append lines for rendering. Graphics and simulation updates depend on the same state.
+- Springs and mouse selection store raw pointers to points owned by a vector. Modernizing ownership or using stable identifiers would make dynamic changes to the scene safer.
 
 ## Simulation correctness
 
