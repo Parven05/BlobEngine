@@ -1,6 +1,7 @@
 # Blob Engine
 
 [![AI-DECLARATION: assist](https://img.shields.io/badge/䷼%20AI--DECLARATION-assist-fef9c3?labelColor=fef9c3)](https://ai-declaration.md)
+[![Maintenance: inactive](https://img.shields.io/badge/maintenance-inactive-orange)](#project-status)
 
 A 2D physics sandbox written in C++17 using SFML 3 and Dear ImGui. It explores soft-body motion through points connected by springs.
 
@@ -33,6 +34,10 @@ Follow the [setup guide](docs/getting-started.md) for detailed instructions.
 | [Physics](docs/physics.md) | Motion, collisions and spring forces |
 | [Input and debug menu](docs/input-and-debug.md) | Mouse interaction and simulation settings |
 | [Limitations](docs/limitations.md) | Known issues with code organization, ownership and simulation |
+
+## Project status
+
+Active development and maintenance have ended. The source code and documentation remain available for learning and reference. Feel free to fork and improve the project under its license.
 
 ## AI declaration
 
