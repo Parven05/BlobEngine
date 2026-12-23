@@ -24,11 +24,11 @@ cd vcpkg
 $env:Path = "$PWD;$env:Path"
 ```
 
-The PATH assignment applies to this PowerShell session. Visual Studio's user-wide integration only needs to be enabled once per vcpkg installation.
+The PATH assignment applies to this PowerShell session. You only need to enable Visual Studio's user-wide integration once per vcpkg installation.
 
 ### Restore dependencies
 
-Open the project's root directory in the same PowerShell session. Create a local project manifest and add the dependency. Run the manifest creation command only once.
+Open the project's root directory in the same PowerShell session. Create a local project manifest and add the dependency. Run the command to create the manifest only once.
 
 ```powershell
 vcpkg new --application
@@ -50,7 +50,7 @@ Use SFML 3.0.2 because the source targets the SFML 3 API. In the generated `vcpk
 
 1. Open [Blob.sln](../Blob.sln).
 2. Select **Debug | x64** or **Release | x64**.
-3. Open the C++ project's properties. Select **All Configurations** and **x64**, then under **vcpkg** set **Use Vcpkg Manifest** to **Yes** and the triplet to `x64-windows`. Keep automatic linking enabled.
+3. Open the C++ project's properties. Select **All Configurations** and **x64**. Then, under **vcpkg**, set **Use Vcpkg Manifest** to **Yes** and the triplet to `x64-windows`. Keep automatic linking enabled.
 4. Build with **Ctrl+Shift+B** and run with **F5**. If ImGui-SFML's direct OpenGL calls require it, retain or add the Windows SDK's `opengl32.lib` as a system dependency.
 
 Visual Studio uses vcpkg to restore, include and link the package and copy required runtime DLLs. See [Microsoft's MSBuild integration guide](https://learn.microsoft.com/en-us/vcpkg/users/buildsystems/msbuild-integration/) for details.

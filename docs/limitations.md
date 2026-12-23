@@ -13,9 +13,9 @@ Blob Engine is an experimental physics sandbox. Its current code structure and i
 
 ## Simulation correctness
 
-- The integration function is named `Verlet::Apply()`, although it performs semi-implicit Euler integration. Gravity is also multiplied by mass before updating velocity.
+- The integration function is called `Verlet::Apply()`, but it performs semi-implicit Euler integration. Also, gravity is multiplied by mass before the velocity is updated.
 - Damping affects only positive velocity components. Collision response can run for points already moving apart, and coincident centers are skipped.
-- The debug menu permits unchecked mass and radius values. Zero mass can cause division by zero in spring calculations. The restitution control is also overwritten by the cached editor value.
+- The debug menu lets you enter unchecked mass and radius values. Zero mass can cause division by zero in spring calculations. The restitution control is also overwritten by the cached editor value.
 
 ## Performance and stability
 

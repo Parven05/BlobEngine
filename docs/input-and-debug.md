@@ -37,7 +37,7 @@ velocity = (mousePosition - previousMousePosition) * throwMultiplier
 | Radius | 10 | Drawn and collision radius of every point. |
 | Restitution | 0.85 | Controls normal velocity after circle collisions. |
 
-The fields accept raw floating-point values. Use positive mass and radius, nonnegative damping, and restitution between zero and one for typical behavior. Keep radius within half of the window's smaller dimension so points fit inside the boundaries.
+The fields accept raw floating-point values. For typical behavior, use positive mass and radius, nonnegative damping, and restitution between zero and one. Keep the radius within half of the smaller dimension of the window so that the points fit inside the boundaries.
 
 ## Configuration
 
@@ -52,7 +52,7 @@ The fields accept raw floating-point values. Use positive mass and radius, nonne
 | `VERTICAL_SYNC` | true |
 | `ANTI_ALIASING` | 8 |
 
-The main loop applies the window title, dimensions and frame rate limit. It creates anti-aliasing context settings without passing them to the window constructor. The vertical sync flag is currently unused.
+The main loop applies the window's title, dimensions, and frame rate limit. It creates anti-aliasing context settings but does not pass them to the window constructor. Currently, the vertical sync flag is unused.
 
 [`random.cpp`](../Blob/src/core/random.cpp) uses `RandomValue` when generating initial conditions. Positions are sampled between zero and the window dimension minus `MIN_POSITION` (100 pixels). Each initial velocity component is sampled between `MIN_VELOCITY` (5) and `MAX_VELOCITY` (20). The random utility can also generate RGB colors.
 

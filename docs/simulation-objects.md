@@ -54,6 +54,6 @@ shape.Initialize(window);
 
 The existing nested loop creates one spring for every pair. For `n` points, there are `n * (n - 1) / 2` springs. Four points produce six springs, and six points produce fifteen.
 
-Springs and mouse selection store pointers to points inside `Shape::points`. Adding or removing points after initialization can invalidate these pointers. To change the shape dynamically, clear any active selection and rebuild the connections whenever point storage changes. Calling `Initialize()` again appends additional points.
+The springs and mouse selection store pointers to points inside `Shape::points`. Adding or removing points after initialization can invalidate these pointers. To change the shape dynamically, clear any active selection and rebuild the connections when the point storage changes. Calling `Initialize()` again will append additional points.
 
 See [physics](physics.md) for how the objects interact during the simulation.

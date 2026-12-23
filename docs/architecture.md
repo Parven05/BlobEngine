@@ -29,7 +29,7 @@ BlobEngine/
 └── docs/
 ```
 
-The `include/` directory defines the engine's types and function interfaces. Most implementations live in `src/`, following the same structure.
+The `include/` directory defines the engine's types and function interfaces. Most implementations live in `src/` and follow the same structure.
 
 ## Main components
 

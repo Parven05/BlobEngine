@@ -71,4 +71,4 @@ The function applies equal and opposite forces to the endpoints, divides by each
 - Change spring damping in [`physics.h`](../Blob/include/core/physics/physics.h) to adjust how quickly oscillations settle.
 - Use the [debug menu](input-and-debug.md) to change point properties and motion settings while running.
 
-The system uses a variable time step and one pass over collision pairs per frame. Large time steps, stiff springs or crowded points can reduce stability. The number of pair checks and springs grows quadratically with point count.
+The system uses a variable time step and checks collision pairs once per frame. Large time steps, stiff springs or crowded points can reduce stability. The number of pair checks and springs grows quadratically with the point count.
