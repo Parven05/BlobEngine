@@ -2,50 +2,74 @@
 
 [Back to README](../README.md)
 
-Blob Engine runs as an interactive desktop application. The repository contains a Visual Studio solution for Windows and the engine's C++ source code.
-
 ## Requirements
 
-- Visual Studio 2022 with the **Desktop development with C++** workload, MSVC v143 and a Windows SDK.
-- SFML 3 built for x64 and a compatible Visual C++ toolset.
-- Git, if cloning from the command line.
+- Windows and Visual Studio 2022 with the **Desktop development with C++** workload, MSVC v143 and a Windows SDK.
+- Git and a network connection.
+- [vcpkg](https://github.com/microsoft/vcpkg) for SFML dependencies.
 
-Dear ImGui and ImGui-SFML are included in `Blob/external/` and compiled by the project. SFML itself must be supplied separately.
+Dear ImGui and ImGui-SFML are already included in `Blob/external/`. Keep their existing project include paths.
 
 ## Build and run
 
+### Set up vcpkg
+
+If vcpkg is already installed and available on PATH, run `vcpkg integrate install` once if needed. Otherwise, in PowerShell, choose a directory outside the project and run:
+
 ```powershell
-git clone https://github.com/Parven05/BlobEngine.git
-cd BlobEngine
+git clone https://github.com/microsoft/vcpkg.git
+cd vcpkg
+.\bootstrap-vcpkg.bat
+.\vcpkg.exe integrate install
+$env:Path = "$PWD;$env:Path"
 ```
 
-1. Open [Blob.sln](../Blob.sln) in Visual Studio.
-2. Select **Debug** and **x64** in the toolbar. Use **Release** for an optimized build.
-3. Open the `Blob` project's properties for the selected configuration and platform.
-4. Under **C/C++ > General > Additional Include Directories**, add the SFML `include` directory. Retain the existing ImGui paths.
-5. Under **Linker > General > Additional Library Directories**, add the SFML `lib` directory.
-6. Under **Linker > Input > Additional Dependencies**, add the appropriate SFML graphics, window and system libraries, plus `opengl32.lib` for ImGui-SFML. For dynamic linking, Debug libraries typically use `sfml-graphics-d.lib`, `sfml-window-d.lib` and `sfml-system-d.lib`. Release uses the corresponding names without `-d`.
-7. Build with **Ctrl+Shift+B**. For dynamic linking, copy the matching SFML DLLs from its `bin` directory next to the resulting `Blob.exe`.
-8. Run with **F5**.
+The PATH assignment applies to this PowerShell session. Visual Studio's user-wide integration only needs to be enabled once per vcpkg installation.
 
-The checked-in project places x64 builds under `build/x64/<Configuration>/Engine/`. Configure SFML locally or through your existing Visual Studio environment.
+### Restore dependencies
+
+Open the project's root directory in the same PowerShell session. Create a local project manifest and add the dependency. Run the manifest creation command only once.
+
+```powershell
+vcpkg new --application
+vcpkg add port sfml
+```
+
+Use SFML 3.0.2 because the source targets the SFML 3 API. In the generated `vcpkg.json`, keep the dependencies and add this version override. Retain the generated `vcpkg-configuration.json` for the baseline.
+
+```json
+{
+  "dependencies": ["sfml"],
+  "overrides": [
+    { "name": "sfml", "version": "3.0.2" }
+  ]
+}
+```
+
+### Build in Visual Studio
+
+1. Open [Blob.sln](../Blob.sln).
+2. Select **Debug | x64** or **Release | x64**.
+3. Open the C++ project's properties. Select **All Configurations** and **x64**, then under **vcpkg** set **Use Vcpkg Manifest** to **Yes** and the triplet to `x64-windows`. Keep automatic linking enabled.
+4. Build with **Ctrl+Shift+B** and run with **F5**. If ImGui-SFML's direct OpenGL calls require it, retain or add the Windows SDK's `opengl32.lib` as a system dependency.
+
+Visual Studio uses vcpkg to restore, include and link the package and copy required runtime DLLs. See [Microsoft's MSBuild integration guide](https://learn.microsoft.com/en-us/vcpkg/users/buildsystems/msbuild-integration/) for details.
 
 ## First run
 
-Four circular points start at random positions in a black window. Six springs connect every pair, pulling or pushing points toward their target separation.
+Four circular points start at random positions with six springs connecting them.
 
-- Hover over a point to highlight it in yellow.
-- Hold the left mouse button over a point to drag it. The selected point turns green.
-- Release the mouse button while moving it to throw the point.
-- Change values in **DebugMenu** to explore how gravity, damping and point properties affect the simulation.
+- Hover over a point to highlight it.
+- Hold the left mouse button to drag it and release to throw it.
+- Use the **DebugMenu** panel to change gravity, damping and point properties.
+
 
 ## Troubleshooting
 
-| Problem | What to check |
+| Problem | Check |
 | --- | --- |
-| `SFML/Graphics.hpp` cannot be found | SFML's include directory is configured for the active platform and configuration. |
-| Unresolved external symbols | The SFML and OpenGL libraries are configured in the linker settings. |
-| Missing DLL at startup | The SFML DLLs are beside `Blob.exe` and match the build. |
-| SFML event API errors | The source uses SFML 3 event and window APIs. Check the installed version. |
+| Dependency headers cannot be found | Verify vcpkg integration, manifest mode and the x64 triplet. |
+| Library or runtime errors | Check the vcpkg build output and ensure automatic linking and app-local DLL deployment are enabled. |
+| Compiler or API errors | Verify the toolset and SFML 3.0.2 override. |
 
-Continue with the [architecture guide](architecture.md) to follow how the engine works.
+Continue with the [architecture guide](architecture.md).
