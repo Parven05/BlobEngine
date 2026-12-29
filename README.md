@@ -8,4 +8,4 @@ I built Blob Engine to learn how springs can make a group of points move like a 
 
 I wrote the original code by hand without AI. [AI use](AI-DECLARATION.md) was limited to documentation.
 
-Archived · [GPL-3.0](LICENSE)
+<sub>Archived · [GPL-3.0](LICENSE)</sub>
