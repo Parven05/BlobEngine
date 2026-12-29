@@ -1,6 +1,6 @@
 # Blob Engine
 
-A C++17 soft-body simulation built with SFML 3. Drag and throw blobs made of points connected by springs.
+I built Blob Engine to learn how springs can make a group of points move like a soft body. Drag and throw the blob to see how it deforms.
 
 ![Blob Engine preview](https://github.com/user-attachments/assets/49c0833f-3977-4410-8063-ea471bbf5d38)
 

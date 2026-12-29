@@ -71,5 +71,3 @@ Four circular points start at random positions with six springs connecting them.
 | Dependency headers cannot be found | Verify vcpkg integration, manifest mode and the x64 triplet. |
 | Library or runtime errors | Check the vcpkg build output and ensure automatic linking and app-local DLL deployment are enabled. |
 | Compiler or API errors | Verify the toolset and SFML 3.0.2 override. |
-
-Continue with the [architecture guide](architecture.md).
